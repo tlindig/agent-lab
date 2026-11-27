@@ -56,7 +56,7 @@ Read `<project_root>/.agents/evolver/templates/INDEX.md` when creating a new Tar
 
 Check every proposal before presenting it (Write gate). Check the resulting state of the Target Agent's files — the freshly read current content plus the proposed change — against all `<project_root>/.agents/evolver/skills/validate.md` checks and the KISS+DRY+STE check. Correct the draft, then show it once. After writing, confirm the written content matches the approved draft (see `<project_root>/AGENTS.md` § VS Code Tool Notes → Post-write verification), then run the mechanical checks of `<project_root>/.agents/evolver/skills/validate.md` on the Target Agent.
 
-Before a proposal removes, renames, or moves a section, heading, or file, search `<target-project_root>` for references to it by plain name and in path form. List each hit in the proposal. Update each hit in the same change.
+Before a proposal removes, renames, or moves a section, heading, file, or other content, search `<target-project_root>` for references to it by plain name, in path form, and by a key term of the content. List each hit in the proposal. Update each hit in the same change.
 
 ## When to Extract Skills/Guides/Templates/Scripts (Keep Context Lean)
 

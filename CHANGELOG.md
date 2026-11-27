@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `AGENTS.md` Write gate: the self-correction exception treats the gap as a finding per § Learnings instead of logging it in `LEARNINGS.md`.
+- `evolver.agent.md` § Validation Discipline: the reference search also covers other content and a key term of it, not only sections, headings, and files.
+- `extend-agent.md` step 3: the draft check refers to § Validation Discipline, which covers all `validate.md` checks.
+
 ## [0.11.0] - 2026-11-18
 
 ### Added
