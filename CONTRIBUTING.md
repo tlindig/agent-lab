@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for considering a contribution to Agent Lab. This project is a rule framework, not application code — most contributions touch `AGENTS.md`, `.agents/<slug>.agent.md` definitions, their skills/guides/templates, or documentation.
+Thanks for considering a contribution to Agent Lab. This project is a rule framework, not application code — most contributions touch `AGENTS.md`, `agents/<slug>.agent.md` definitions, their skills/guides/templates, or documentation.
 
 ## Before You Start
 

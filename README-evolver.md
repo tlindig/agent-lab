@@ -1,8 +1,8 @@
 # Evolver Agent
 
-Creates, analyzes, and optimizes agents. The agent to work on (the Target Agent) usually lives in another project; the Evolver Agent joins that project via a multi-root workspace (see [README.md](README.md#where-created-agents-live)). It maintains the Target Agent's `AGENTS.md`, `.agents/` definition, and its skills/guides/templates/scripts.
+Creates, analyzes, and optimizes agents. The agent to work on (the Target Agent) usually lives in another project; the Evolver Agent joins that project via a multi-root workspace (see [README.md](README.md#where-created-agents-live)). It maintains the Target Agent's `AGENTS.md`, `agents/` definition, and its skills/guides/templates/scripts.
 
-The agent is tool-agnostic: the rules live in `.agents/evolver.agent.md` and work with any AI tool that supports file context.
+The agent is tool-agnostic: the rules live in `agents/evolver.agent.md` and work with any AI tool that supports file context.
 
 ---
 
@@ -12,7 +12,7 @@ The agent is tool-agnostic: the rules live in `.agents/evolver.agent.md` and wor
 
 **Typical inputs:**
 
-- _"Add a new agent for X"_ — scaffolds a canonical `.agents/<slug>.agent.md`, a discovery symlink, and a `README-<slug>.md`
+- _"Add a new agent for X"_ — scaffolds a canonical `agents/<slug>.agent.md`, a discovery symlink, and a `README-<slug>.md`
 - _"Check the ollama agent's files for rule violations"_ — validates a Target Agent against fixed structural rules (completeness, language, required sections)
 - _"Rename the coding agent to review"_ — renames its files, symlink, headings, and references to the new slug
 - _"Move the ticket rules into a guide for the po agent"_ — adds a skill, guide, template, or script to an agent

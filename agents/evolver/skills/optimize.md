@@ -6,7 +6,7 @@ Run `validate.md` first — optimize assumes the Target Agent already passes val
 
 Read every file for this Target Agent (see `validate.md` Step 1's File Map) before Pass 1.
 
-Run the passes below in order. For each pass: analyze, present each finding as a proposal (Write gate: why it makes sense, then the concrete before/after text), apply the KISS+DRY+STE check to it (see `<project_root>/.agents/evolver.agent.md` § General Rules), wait for confirmation, apply confirmed changes, then proceed to the next pass so it sees the corrected state.
+Run the passes below in order. For each pass: analyze, present each finding as a proposal (Write gate: why it makes sense, then the concrete before/after text), apply the KISS+DRY+STE check to it (see `<project_root>/agents/evolver.agent.md` § General Rules), wait for confirmation, apply confirmed changes, then proceed to the next pass so it sees the corrected state.
 
 ### Pass 1 — Structural Integrity (baseline)
 
@@ -37,11 +37,11 @@ Redundancy can point in different directions — resolve toward the authoritativ
 
 ### Pass 4 — Economy
 
-- **Unnecessary verbosity** — for each passage, ask: would removing it cause a mistake? Check against `<project_root>/.agents/evolver.agent.md` § Writing Style.
+- **Unnecessary verbosity** — for each passage, ask: would removing it cause a mistake? Check against `<project_root>/agents/evolver.agent.md` § Writing Style.
 - **Over-emphasis:** more than one or two emphasized rules (bold, "IMPORTANT") in one file. Keep emphasis sparse.
-- **Negative phrasing** — check against `<project_root>/.agents/evolver.agent.md` § General Rules → Write rules as positive instructions.
+- **Negative phrasing** — check against `<project_root>/agents/evolver.agent.md` § General Rules → Write rules as positive instructions.
 - **Equal alternatives without a default:** a step that lists several tools or approaches as equals. Name one default; give an alternative only with the condition that selects it.
-- **Extraction candidates** per "When to Extract Skills/Guides/Templates/Scripts" in `<project_root>/.agents/evolver.agent.md`.
+- **Extraction candidates** per "When to Extract Skills/Guides/Templates/Scripts" in `<project_root>/agents/evolver.agent.md`.
 - **Structure vs. precision trade-off:** only shorten if the Target Agent can still act correctly from the reduced form; prefer lookup tables over prose for parameter mappings.
 
 ### Pass 5 — Re-validation

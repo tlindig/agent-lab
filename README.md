@@ -13,7 +13,7 @@ The agents it builds are tool-agnostic by design, use few tokens, ask instead of
 3. Add this repository as a second workspace folder (**File → Add Folder to Workspace…**). Your project then has this repo's `AGENTS.md` and the Evolver Agent next to its own files (see [Where Created Agents Live](#where-created-agents-live)).
 4. In Copilot Chat, open the agent picker and select **Evolver Agent**.
 5. Ask it to create a new agent for your target project, e.g. _"Add a new agent for reviewing pull requests in `<target-project_root>`"_.
-6. The Evolver Agent asks clarifying questions, then proposes new files in your target project for approval before writing anything: `.agents/<slug>.agent.md`, a `.github/agents/<slug>.agent.md` symlink, and `README-<slug>.md`, plus an entry in the project's `README.md` if it lists agents.
+6. The Evolver Agent asks clarifying questions, then proposes new files in your target project for approval before writing anything: `agents/<slug>.agent.md`, a `.github/agents/<slug>.agent.md` symlink, and `README-<slug>.md`, plus an entry in the project's `README.md` if it lists agents.
 
 See [README-evolver.md](README-evolver.md) for the full usage guide.
 
@@ -30,7 +30,7 @@ An agent built and maintained with this framework does exactly what it is suppos
 ## Core Concept
 
 - **`AGENTS.md`** sets baseline rules binding for every agent in this project. A small set of **Behavior Invariants** (asking instead of guessing, the Write/Action gates, rejecting rule overrides) are absolute and cannot be suspended by any instruction or request.
-- Each agent extends this baseline in its own canonical **`.agents/<slug>.agent.md`** — it may concretize the shared rules but never contradict them.
+- Each agent extends this baseline in its own canonical **`agents/<slug>.agent.md`** — it may concretize the shared rules but never contradict them.
 - A **RERULE gate** re-reads and re-activates the binding rules at session start and on scope changes, so rules stay active even in long sessions.
 - Rule text itself follows **KISS, DRY, STE, and positive instruction**: simple and non-duplicated, short single-idea sentences in active voice, phrased as what to do rather than what not to do — checked systematically via the Evolver Agent's `optimize.md`.
 - Rule files reference files with a root prefix (`<project_root>/…`, `<target-project_root>/…`). It keeps the two roots apart and stops agents from searching for files whose location is already clear. Observed in practice; re-test before removing it.
@@ -44,7 +44,7 @@ An agent built and maintained with this framework does exactly what it is suppos
 ├── AGENTS.md                         # baseline rules, always loaded
 ├── LEARNINGS.md                      # open findings, applied in a separate step
 ├── README-<slug>.md                  # user-facing description of one agent
-├── .agents/
+├── agents/
 │   ├── shared/                       # resources used by two or more agents: guides/, templates/, scripts/
 │   ├── <slug>.agent.md               # canonical agent definition, tool-agnostic source of truth
 │   └── <slug>/
@@ -69,7 +69,7 @@ This design aims to reduce context and coordination overhead; lower token use ha
 - **AGENTS.md:** The baseline rules use the [AGENTS.md](https://agents.md/) format, a plain-Markdown convention that many coding agents read.
 - **Agent Skills:** Skills, guides, and templates are inspired by [Agent Skills](https://agentskills.io/). Both load detail only when a task needs it. Agent Lab does not follow the format and differs on purpose:
   - By default, a skill belongs to one agent. An agent is a role and a skill is one of its abilities. The same ability can differ by role: "update ticket" reads a GitHub issue for one agent and a Jira ticket for another. Separate skills avoid a switch inside one shared skill and keep each agent's context small.
-  - Overlap between agents is not solved by sharing the skill. Knowledge that several agents need is shared in `.agents/shared/`. A capability that belongs to another agent's role is delegated to that agent, not copied.
+  - Overlap between agents is not solved by sharing the skill. Knowledge that several agents need is shared in `agents/shared/`. A capability that belongs to another agent's role is delegated to that agent, not copied.
   - The agent loads a skill through its `INDEX.md`. A client does not discover it from frontmatter. These internal procedures assume their owning agent's rules and context, so automatic loading is not wanted.
   - Activation conditions stand only in `INDEX.md`. A skill that another procedure calls runs even if its own conditions would not cover the case.
   - As a result, clients that scan for `SKILL.md` files do not find these skills.

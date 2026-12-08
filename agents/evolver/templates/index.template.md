@@ -4,9 +4,9 @@
 
 Skills (keep only the block that applies). Run a skill on user request, or when a procedure or rule references it, in the order that procedure gives.
 
-| Skill       | Purpose                                                                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `<file>.md` | <One-line purpose, per `<project_root>/.agents/evolver.agent.md` § Skills.> |
+| Skill       | Purpose                                                                    |
+| ----------- | -------------------------------------------------------------------------- |
+| `<file>.md` | <One-line purpose, per `<project_root>/agents/evolver.agent.md` § Skills.> |
 
 Guides and Templates (keep only the block that applies).
 

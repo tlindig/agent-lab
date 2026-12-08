@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `evolver.agent.md` § General Rules → KISS+DRY+STE check: the agent compares the draft with each point of the criteria sources and shows the result per criterion; the fixed line `Check: KISS ok · DRY ok · STE ok` is removed. Six skills say "Apply the KISS+DRY+STE check" instead of "Add the … check line".
 - `evolver.agent.md` § Writing Style: rule text describes only what is in effect now and needed; statements about earlier states are deleted.
-- `evolver.agent.md` § When to Extract: content that `AGENTS.md` references goes to `.agents/shared/`.
+- `evolver.agent.md` § When to Extract: content that `AGENTS.md` references goes to `agents/shared/`.
 - `validate.md`: Shared use accepts an `AGENTS.md` reference; new Shared placement check.
 
 ## [0.10.0] - 2026-11-17
@@ -55,7 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `optimize.md` Pass 2 checks the order and the catch-all branch of condition lists; `apply-learnings.md` and `sync-agents-md.md` follow it.
 - `AGENTS.md` § Failed Attempts: after two failed attempts the agent changes the approach once, then stops and reports to the caller.
-- `validate.md`: the File Map lists `.agents/<target-slug>/scripts/`.
+- `validate.md`: the File Map lists `agents/<target-slug>/scripts/`.
 
 ### Changed
 
@@ -83,7 +83,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Cross-agent `.agents/shared/` level (`guides/`, `templates/`, `scripts/`) with a criterion for when content belongs there; `extend-agent.md` asks who uses the content; `validate.md` warns about a shared file that fewer than two agents use.
+- Cross-agent `agents/shared/` level (`guides/`, `templates/`, `scripts/`) with a criterion for when content belongs there; `extend-agent.md` asks who uses the content; `validate.md` warns about a shared file that fewer than two agents use.
 - Evolver checks: skill files over 500 lines are split; `optimize.md` flags steps that list several equal alternatives without a default.
 - `apply-learnings.md` routes a skill candidate to `extend-agent.md`.
 

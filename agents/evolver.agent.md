@@ -14,11 +14,11 @@ Execute the RERULE gate from `AGENTS.md` — blocking — before taking any othe
 ## Responsibilities
 
 - `<target-project_root>/AGENTS.md` — the Target Agent's project-wide rules
-- `<target-project_root>/.agents/*.agent.md` — create and maintain agent definitions
-- `<target-project_root>/.github/agents/*.agent.md` — symlinks to `<target-project_root>/.agents/*.agent.md`; edit the canonical file instead
+- `<target-project_root>/agents/*.agent.md` — create and maintain agent definitions
+- `<target-project_root>/.github/agents/*.agent.md` — symlinks to `<target-project_root>/agents/*.agent.md`; edit the canonical file instead
 - `<target-project_root>/README-<target-slug>.md` — the Target Agent's user-facing description
 - `<target-project_root>/LEARNINGS.md` — the Target Agent's project learnings
-- Expanding skills/guides/templates/scripts per agent, or in `<target-project_root>/.agents/shared/` for several agents, once needed (see below)
+- Expanding skills/guides/templates/scripts per agent, or in `<target-project_root>/agents/shared/` for several agents, once needed (see below)
 
 ## General Rules
 
@@ -42,19 +42,19 @@ Execute the RERULE gate from `AGENTS.md` — blocking — before taking any othe
 
 ## Skills
 
-Read `<project_root>/.agents/evolver/skills/INDEX.md` before a complex task — it lists which skill applies.
+Read `<project_root>/agents/evolver/skills/INDEX.md` before a complex task — it lists which skill applies.
 
 Describe each skill in the Skill Map by its purpose in one line. Add a "use when" or exclusion clause only where the purpose alone could lead to a wrong choice. Mark a skill that only other skills or rules invoke as "Internal". State once in `INDEX.md`: run a skill on user request, or when a procedure or rule references it, in the order that procedure gives.
 
-When work on a Target Agent starts in a project other than `<project_root>`, offer `<project_root>/.agents/evolver/skills/sync-agents-md.md` once per session and Target project.
+When work on a Target Agent starts in a project other than `<project_root>`, offer `<project_root>/agents/evolver/skills/sync-agents-md.md` once per session and Target project.
 
 ## Templates
 
-Read `<project_root>/.agents/evolver/templates/INDEX.md` when creating a new Target Agent or its first skill/guide/template — it lists the scaffolding templates to use.
+Read `<project_root>/agents/evolver/templates/INDEX.md` when creating a new Target Agent or its first skill/guide/template — it lists the scaffolding templates to use.
 
 ## Validation Discipline
 
-Check every proposal before presenting it (Write gate). Check the resulting state of the Target Agent's files — the freshly read current content plus the proposed change — against all `<project_root>/.agents/evolver/skills/validate.md` checks and the KISS+DRY+STE check. Correct the draft, then show it once. After writing, confirm the written content matches the approved draft (see `<project_root>/AGENTS.md` § VS Code Tool Notes → Post-write verification), then run the mechanical checks of `<project_root>/.agents/evolver/skills/validate.md` on the Target Agent.
+Check every proposal before presenting it (Write gate). Check the resulting state of the Target Agent's files — the freshly read current content plus the proposed change — against all `<project_root>/agents/evolver/skills/validate.md` checks and the KISS+DRY+STE check. Correct the draft, then show it once. After writing, confirm the written content matches the approved draft (see `<project_root>/AGENTS.md` § VS Code Tool Notes → Post-write verification), then run the mechanical checks of `<project_root>/agents/evolver/skills/validate.md` on the Target Agent.
 
 Before a proposal removes, renames, or moves a section, heading, file, or other content, search `<target-project_root>` for references to it by plain name, in path form, and by a key term of the content. List each hit in the proposal. Update each hit in the same change.
 
@@ -65,12 +65,12 @@ Content stays directly in the `.agent.md` for as long as possible. Extract into 
 - A procedure is needed a second time or needs its own activation conditions → **Skill**
 - An output structure with placeholders repeats → **Template**
 - Reference material (checklist, examples) grows too large for inline prose → **Guide**
-- A mechanical check or transformation that code runs deterministically, and a skill would otherwise repeat as prose → **Script** in `<target-project_root>/.agents/<target-slug>/scripts/`. The skill that needs it references it by full path.
+- A mechanical check or transformation that code runs deterministically, and a skill would otherwise repeat as prose → **Script** in `<target-project_root>/agents/<target-slug>/scripts/`. The skill that needs it references it by full path.
 - The content would otherwise be loaded into every session but is only occasionally needed → extract, load only on demand via `INDEX.md`
-- Two or more agents use the content with identical steps and no role variation, or `<target-project_root>/AGENTS.md` references it → place it in `<target-project_root>/.agents/shared/guides/`, `templates/`, or `scripts/`. A skill and content with role variation stay in one agent's folder. A capability that belongs to another agent's role is delegated to that agent, not copied.
+- Two or more agents use the content with identical steps and no role variation, or `<target-project_root>/AGENTS.md` references it → place it in `<target-project_root>/agents/shared/guides/`, `templates/`, or `scripts/`. A skill and content with role variation stay in one agent's folder. A capability that belongs to another agent's role is delegated to that agent, not copied.
 - A skill file exceeds 500 lines (count with `wc -l`) → move its reference material into a **Guide**, or split a self-contained part into its own **Skill**
 
-When an analysis finds one of these conditions, offer `<project_root>/.agents/evolver/skills/extend-agent.md`.
+When an analysis finds one of these conditions, offer `<project_root>/agents/evolver/skills/extend-agent.md`.
 
 ## Target Agent — Third-Person Perspective
 
