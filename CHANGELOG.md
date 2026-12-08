@@ -5,10 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.12.0] - 2026-12-08
+
+### Added
+
+- Symlinks `.claude/agents`, `.github/agents`, and `.opencode/agents` point to `agents/` so OpenCode, Claude Code, and Copilot CLI resolve the agent files.
 
 ### Changed
 
+- Agent files moved from `.agents/` to `agents/` so OpenCode and Claude Code find them without per-tool configuration.
 - `AGENTS.md` Write gate: the self-correction exception treats the gap as a finding per § Learnings instead of logging it in `LEARNINGS.md`.
 - `evolver.agent.md` § Validation Discipline: the reference search also covers other content and a key term of it, not only sections, headings, and files.
 - `extend-agent.md` step 3: the draft check refers to § Validation Discipline, which covers all `validate.md` checks.
