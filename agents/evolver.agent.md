@@ -1,6 +1,9 @@
 ---
 name: "Evolver Agent"
 description: "Creates, analyzes, validates, and optimizes agents, usually in another project. Use for: creating or renaming an agent, adding a skill/guide/template/script, checking or optimizing an agent's files, syncing AGENTS.md, integrating learnings from LEARNINGS.md."
+# V2 switch: makes OpenCode read this file as V2, so `tools` is ignored
+# instead of rejected ("Expected an object") and the whole agent skipped.
+permissions: []
 tools: [execute, read, edit, search, web, todo]
 argument-hint: "Which agent should be created, checked, or optimized?"
 ---
