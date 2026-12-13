@@ -120,6 +120,16 @@ Templates mark fill-in content by kind: scaffolding templates (they create agent
 
 Read and search files with the dedicated file tools. Use the shell only when no tool covers the task (e.g. `git`).
 
+## Host Support
+
+Hosts whose agent discovery this repo sets up. Agents use this declaration and do not search the system for installed hosts.
+
+| Host | Supported |
+| ---- | --------- |
+| VS Code | yes |
+| OpenCode | yes |
+| Claude | yes |
+
 ## VS Code Tool Notes
 
 - **Bash negation:** `if ! <cmd>` can fail with `!: command not found` in this tool's shell, even non-interactively — cause unconfirmed. Avoid the `!` token entirely: invert the condition and swap the `then`/`else` branches instead of negating. The same token breaks inline scripts: `!` inside double quotes (e.g. `node -e "…!x…"`) fails with `event not found` (history expansion). Run inline scripts through a quoted heredoc: `node - <<'EOF'`.

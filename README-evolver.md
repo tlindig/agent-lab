@@ -12,7 +12,7 @@ The agent is tool-agnostic: the rules live in `agents/evolver.agent.md` and work
 
 **Typical inputs:**
 
-- _"Add a new agent for X"_ — scaffolds a canonical `agents/<slug>.agent.md`, a discovery symlink, and a `README-<slug>.md`
+- _"Add a new agent for X"_ — scaffolds a canonical `agents/<slug>.agent.md`, host-discovery symlinks for VS Code Copilot and OpenCode, and a `README-<slug>.md`
 - _"Check the ollama agent's files for rule violations"_ — validates a Target Agent against fixed structural rules (completeness, language, required sections)
 - _"Rename the coding agent to review"_ — renames its files, symlink, headings, and references to the new slug
 - _"Move the ticket rules into a guide for the po agent"_ — adds a skill, guide, template, or script to an agent

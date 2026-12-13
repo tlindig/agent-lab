@@ -10,7 +10,7 @@ Compare the two files section by section (same heading). Skip `## Repository Str
 
 ### Step 2 — Check the registry
 
-Read the target's `## Project Deviations` section, if present (table: `Section | Reason`). A diff whose section is listed there is a preserved deviation — skip it.
+Read the target's `## Project Deviations` section, if present (table: `Section | Reason`). A diff whose section is listed there is a preserved deviation — skip it. The target-only `## Host Support` section is a preserved deviation — skip it.
 
 ### Step 3 — Classify remaining differences
 

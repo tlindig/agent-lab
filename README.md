@@ -13,7 +13,7 @@ The agents it builds are tool-agnostic by design, use few tokens, ask instead of
 3. Add this repository as a second workspace folder (**File → Add Folder to Workspace…**). Your project then has this repo's `AGENTS.md` and the Evolver Agent next to its own files (see [Where Created Agents Live](#where-created-agents-live)).
 4. In Copilot Chat, open the agent picker and select **Evolver Agent**.
 5. Ask it to create a new agent for your target project, e.g. _"Add a new agent for reviewing pull requests in `<target-project_root>`"_.
-6. The Evolver Agent asks clarifying questions, then proposes new files in your target project for approval before writing anything: `agents/<slug>.agent.md`, a `.github/agents/<slug>.agent.md` symlink, and `README-<slug>.md`, plus an entry in the project's `README.md` if it lists agents.
+6. The Evolver Agent asks clarifying questions, then proposes new files in your target project for approval before writing anything: `agents/<slug>.agent.md`, host-discovery symlinks for VS Code Copilot and OpenCode, and `README-<slug>.md`, plus an entry in the project's `README.md` if it lists agents.
 
 See [README-evolver.md](README-evolver.md) for the full usage guide.
 
@@ -52,8 +52,9 @@ An agent built and maintained with this framework does exactly what it is suppos
 │       ├── guides/                   # reference material, on demand
 │       ├── templates/                # fill-in scaffolding, no rule logic
 │       └── scripts/                  # deterministic checks, on demand
-└── .github/agents/
-    └── <slug>.agent.md               # symlink for VS Code discovery, never edited
+├── .github/agents/                   # directory symlink to ../agents/ for VS Code Copilot discovery
+└── .opencode/agents/
+    └── <slug>.md                     # file symlinks to ../agents/<slug>.agent.md for OpenCode discovery
 ```
 
 ### Keeping Context Lean
