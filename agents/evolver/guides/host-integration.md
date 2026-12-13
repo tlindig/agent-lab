@@ -27,8 +27,8 @@ Symlink path: `<target-project_root>/.opencode/agents/` (directory with file-lev
   mkdir -p <target-project_root>/.opencode/agents
   ln -s ../../agents/<target-slug>.agent.md <target-project_root>/.opencode/agents/<target-slug>.md
   ```
-- Symlink target: `../../agents/<slug>.agent.md` (relative from `.opencode/agents/`).
-- **Filename is conventional.** Any `*.md` file in the directory is discovered; the tested OpenCode (v2.5.1) does not compare the filename with the agent slug. Use `<slug>.md` to keep link and agent readable together.
+- Symlink target: `../../agents/<target-slug>.agent.md` (relative from `.opencode/agents/`).
+- **Filename is conventional.** Any `*.md` file in the directory is discovered; the tested OpenCode (v2.5.1) does not compare the filename with the agent slug. Use `<target-slug>.md` to keep link and agent readable together.
 - OpenCode reads the agent ID from `frontmatter.name`, not from the filename.
 
 ## V2 Schema (required for OpenCode)
@@ -49,6 +49,7 @@ Required fields:
 - `permissions: []` — **only to enable V2 schema**. OpenCode treats a file with `tools` but without `permissions` as V1 schema and rejects the agent ("Expected an object"). The empty array activates V2 mode, making the agent compatible with OpenCode. The array itself is not used for permission filtering.
 - `tools: [...]` — array of allowed tools
 - Optional: `agents: [...]` if the agent delegates to other named agents
+- `user-invocable: false` — marks an agent that only other agents delegate to. The agent still appears in the host's agent list.
 
 ## Tool-Neutral Naming
 
@@ -71,8 +72,8 @@ ls -la <target-project_root>/.opencode/agents/
 Both must show symlinks pointing to existing files. Use `readlink` to check the target:
 
 ```bash
-readlink <target-project_root>/.opencode/agents/<slug>.md
-# Expected: ../../agents/<slug>.agent.md
+readlink <target-project_root>/.opencode/agents/<target-slug>.md
+# Expected: ../../agents/<target-slug>.agent.md
 ```
 
 OpenCode agent discovery (may take a few seconds to update after creating symlinks):
@@ -82,13 +83,3 @@ opencode debug agents | jq -r '.[] | .id'
 ```
 
 Expected: agent IDs from all `.agent.md` files appear, along with the built-in agents (`build`, `compaction`, `explore`, `general`, `plan`, `summary`, `title`).
-
-## Common Issues
-
-**Symlinks broken:** Check both the `.github/agents` directory symlink and the `.opencode/agents/` file symlinks. Run `ls -la` and verify each symlink resolves to an existing file.
-
-**Agents not discovered:** Wait 2–3 seconds after creating symlinks. Re-run `opencode debug agents`.
-
-**Wrong agent ID:** The ID comes from `frontmatter.name`, not the filename. If the ID is wrong, correct the `name` field in the agent file.
-
-**V1 schema error:** If agents are skipped with "Expected an object", add `permissions: []` to enable V2 schema.

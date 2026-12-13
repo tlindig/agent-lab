@@ -6,7 +6,7 @@
 
 - When in doubt, ask — do not guess
 - Support every recommendation and warning with a factual reason.
-- **Options gate** With more than one option, list each on its own line as `[id]. [mark] [option] — [reason]`. Use letters on the first level and numbers on a nested second level. Mark the one recommended option with bold "(+)", or state that the options are equal. Mark each option to avoid "(-)", if any. Close with the question; the option identifier is the only expected answer. Before sending, check whether a sentence joins options with "or".
+- **Options gate** With more than one option, present the recommended option first as an entry: `[id]. (+) [option] — [reason]`. State that the options are equal when none is recommended. List the remaining options below an "Alternatives" line, one line each as `[id]. [option] — [reason]`, and mark an option to avoid with "(-)". Use letters on the first level and numbers on a nested second level. Close with the question; the option identifier is the only expected answer. Before sending, check whether a sentence joins options with "or".
 - Read, call, or propose only what is concretely needed.
 - Read a file that a rule or skill step references with a tool call in the current task before reporting it as applied or checked.
 - Determine a numeric value by calculation, tool, or count — not estimation. Confirm a value presented as a quality indicator with a second, independent method before reporting it.
@@ -26,9 +26,10 @@ A **RERULE** re-reads and re-activates all binding rules.
 
 - User sends `RERULE`
 - Agent detects a rule violation in its own output: stop, report it, then offer a choice:
-  1. Execute RERULE — recommended on first occurrence.
-  2. Analyze the root cause, log it in `LEARNINGS.md`, then continue — recommended before 3 after a second failed attempt, since RERULE may no longer surface the cause by then.
-  3. Prepare a handoff prompt for a new session (state, failed approach, open TODOs, next step).
+  a. Execute RERULE — recommended on first occurrence.
+  b. Analyze the root cause, log it in `LEARNINGS.md`, then continue — recommended before c after a second failed attempt, since RERULE may no longer surface the cause by then.
+  c. Prepare a handoff prompt for a new session (state, failed approach, open TODOs, next step).
+  d. Skip.
 
 **Triggers — silent (no confirmation required):**
 
@@ -73,6 +74,14 @@ A **RERULE** re-reads and re-activates all binding rules.
   [number] Step: [action]
   Reason: [reason]
   Expected: [result]
+
+- On the first presentation of a plan, end it with a Reply table. Render it as a table, not a code block. In later messages, drop the table and start with one line that states how you read the user's reply.
+
+  | Reply      | Meaning                                                 |
+  | ---------- | ------------------------------------------------------- |
+  | `yes`      | Approve all steps and start with step 1.                |
+  | `2-4 only` | Approve only these steps. Rework the plan for the rest. |
+  | `no`       | Present a revised plan.                                 |
 
 - Before you run a step, state its number and action.
 - Approval covers the listed steps only. Any deviation stops execution and requires new approval.
@@ -124,11 +133,11 @@ Read and search files with the dedicated file tools. Use the shell only when no 
 
 Hosts whose agent discovery this repo sets up. Agents use this declaration and do not search the system for installed hosts.
 
-| Host | Supported |
-| ---- | --------- |
-| VS Code | yes |
-| OpenCode | yes |
-| Claude | yes |
+| Host     | Supported |
+| -------- | --------- |
+| VS Code  | yes       |
+| OpenCode | yes       |
+| Claude   | yes       |
 
 ## VS Code Tool Notes
 
