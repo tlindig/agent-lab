@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-13
+
+### Added
+
+- `agents/evolver/guides/host-integration.md` with `guides/INDEX.md`: agent-discovery patterns for VS Code, OpenCode, and Claude, including the V2 schema (`permissions: []`, `user-invocable`).
+- `AGENTS.md` § Host Support: declares the hosts whose agent discovery this repo sets up.
+- `AGENTS.md` § Rule Reset Gate: RERULE choices use letters with a Skip option.
+
+### Changed
+
+- `.opencode/agents` becomes a directory of file symlinks (`.opencode/agents/evolver.md`), so OpenCode no longer scans skills and templates as agents.
+- `create-agent.md`, `rename-agent.md`, `validate.md`, and `sync-agents-md.md` resolve hosts through the § Host Support declaration instead of per-host prose.
+- `agent.template.md` and `evolver.agent.md`: frontmatter matches the V2 schema.
+- `host-integration.md`, `create-agent.md`, and `extend-agent.md`: placeholders unified to `<target-slug>`, `user-invocable` documented, duplicate host-declaration text and the unreferenced Common Issues section removed.
+
 ## [0.12.0] - 2026-12-08
 
 ### Added
