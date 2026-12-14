@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `AGENTS.md` § Plan Gate and § Options gate: plans use the order Goal, Steps, Decisions, and one reply line; `Size:` moves into each step.
 - `AGENTS.md` § VS Code Tool Notes: removed the unverified `includeIgnoredFiles` remark from the multi-root note.
+- `.github/agents` and `.claude/agents` become directories of file symlinks (like `.opencode/agents`), so templates and skills no longer appear as agents in the VS Code agent picker. `host-integration.md`, `evolver.agent.md`, `rename-agent.md`, `validate.md`, and `README.md` follow.
 
 ## [0.13.0] - 2026-12-13
 

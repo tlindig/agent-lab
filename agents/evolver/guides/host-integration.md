@@ -8,15 +8,19 @@ Integration patterns for agent discovery across development tools.
 
 ## VS Code Copilot
 
-Symlink path: `<target-project_root>/.github/agents` → `../agents`
+Symlink path: `<target-project_root>/.github/agents/` (directory with file-level symlinks)
 
-- A directory symlink points to the project's `agents/` folder.
-- Symlink target: `../agents` (relative from `.github/agents`).
+- Create one symlink per agent. A directory symlink to `agents/` would also expose templates and skills as agents.
+  ```bash
+  mkdir -p <target-project_root>/.github/agents
+  ln -s ../../agents/<target-slug>.agent.md <target-project_root>/.github/agents/<target-slug>.agent.md
+  ```
+- Symlink target: `../../agents/<target-slug>.agent.md` (relative from `.github/agents/`).
 - VS Code scans `.github/agents/*.agent.md` for discovery.
 
 ## Claude
 
-Use the same directory-symlink pattern as VS Code: `<target-project_root>/.claude/agents` → `../agents`. Claude is not installed in this environment, so its discovery is not verified here.
+Use the file-symlink pattern of OpenCode: `<target-project_root>/.claude/agents/<target-slug>.md` → `../../agents/<target-slug>.agent.md`. Claude is not installed in this environment, so its discovery is not verified here.
 
 ## OpenCode
 
@@ -65,11 +69,12 @@ Reference tool-specific sections (e.g. "VS Code Tool Notes") only in tool-specif
 After creating symlinks:
 
 ```bash
-ls -la <target-project_root>/.github/agents
+ls -la <target-project_root>/.github/agents/
+ls -la <target-project_root>/.claude/agents/
 ls -la <target-project_root>/.opencode/agents/
 ```
 
-Both must show symlinks pointing to existing files. Use `readlink` to check the target:
+Each must show symlinks pointing to existing files. Use `readlink` to check the target:
 
 ```bash
 readlink <target-project_root>/.opencode/agents/<target-slug>.md

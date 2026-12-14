@@ -18,7 +18,7 @@ Execute the RERULE gate from `AGENTS.md` — blocking — before taking any othe
 
 - `<target-project_root>/AGENTS.md` — the Target Agent's project-wide rules
 - `<target-project_root>/agents/*.agent.md` — create and maintain agent definitions
-- `<target-project_root>/.github/agents` — directory symlink to `../agents` for VS Code Copilot discovery; `<target-project_root>/.opencode/agents/*.md` — file symlinks to `<target-project_root>/agents/*.agent.md` for OpenCode discovery. Edit the canonical files in `<target-project_root>/agents/`; edit symlinks only when adding or renaming agents.
+- `<target-project_root>/.github/agents/*.agent.md`, `<target-project_root>/.claude/agents/*.md`, `<target-project_root>/.opencode/agents/*.md` — file symlinks to `<target-project_root>/agents/*.agent.md` for VS Code Copilot, Claude, and OpenCode discovery. Edit the canonical files in `<target-project_root>/agents/`; edit symlinks only when adding or renaming agents.
 - `<target-project_root>/README-<target-slug>.md` — the Target Agent's user-facing description
 - `<target-project_root>/LEARNINGS.md` — the Target Agent's project learnings
 - Expanding skills/guides/templates/scripts per agent, or in `<target-project_root>/agents/shared/` for several agents, once needed (see below)

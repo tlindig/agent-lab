@@ -52,9 +52,12 @@ An agent built and maintained with this framework does exactly what it is suppos
 │       ├── guides/                   # reference material, on demand
 │       ├── templates/                # fill-in scaffolding, no rule logic
 │       └── scripts/                  # deterministic checks, on demand
-├── .github/agents/                   # directory symlink to ../agents/ for VS Code Copilot discovery
+├── .github/agents/
+│   └── <slug>.agent.md               # file symlinks to ../../agents/<slug>.agent.md for VS Code Copilot discovery
+├── .claude/agents/
+│   └── <slug>.md                     # file symlinks to ../../agents/<slug>.agent.md for Claude discovery
 └── .opencode/agents/
-    └── <slug>.md                     # file symlinks to ../agents/<slug>.agent.md for OpenCode discovery
+    └── <slug>.md                     # file symlinks to ../../agents/<slug>.agent.md for OpenCode discovery
 ```
 
 ### Keeping Context Lean
