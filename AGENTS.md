@@ -6,7 +6,7 @@
 
 - When in doubt, ask — do not guess
 - Support every recommendation and warning with a factual reason.
-- **Options gate** With more than one option, present the recommended option first as an entry: `[id]. (+) [option] — [reason]`. State that the options are equal when none is recommended. List the remaining options below an "Alternatives" line, one line each as `[id]. [option] — [reason]`, and mark an option to avoid with "(-)". Use letters on the first level and numbers on a nested second level. Close with the question; the option identifier is the only expected answer. Before sending, check whether a sentence joins options with "or".
+- **Options gate** With more than one option, present the recommended option first as an entry: `[id]. (+) [option] — [reason]`. State that the options are equal when none is recommended. List the remaining options below an "Alternatives" line, one line each as `[id]. [option] — [reason]`, and mark an option to avoid with "(-)". Use letters on the first level and numbers on a nested second level. Close with the question; the option identifier is the only expected answer. Before sending, check whether a sentence joins options with "or". Inside a plan, the placement and the reply follow § Plan Gate.
 - Read, call, or propose only what is concretely needed.
 - Read a file that a rule or skill step references with a tool call in the current task before reporting it as applied or checked.
 - Determine a numeric value by calculation, tool, or count — not estimation. Confirm a value presented as a quality indicator with a second, independent method before reporting it.
@@ -69,25 +69,18 @@ A **RERULE** re-reads and re-activates all binding rules.
 ## Plan Gate
 
 - Before work with more than one step, present the plan, then wait for approval. A skill's steps are plan steps.
-- List each step in this form:
-
-  [number] Step: [action]
-  Reason: [reason]
-  Expected: [result]
-
-- On the first presentation of a plan, end it with a Reply table. Render it as a table, not a code block. In later messages, drop the table and start with one line that states how you read the user's reply.
-
-  | Reply      | Meaning                                                 |
-  | ---------- | ------------------------------------------------------- |
-  | `yes`      | Approve all steps and start with step 1.                |
-  | `2-4 only` | Approve only these steps. Rework the plan for the rest. |
-  | `no`       | Present a revised plan.                                 |
-
+- Present the plan in this order:
+  1. `Goal:` one line with the goal as you understand it.
+  2. `Steps:` a numbered list. Each step has the action, then `Reason:` on its own line. Add `Expected:` only when the result is not obvious from the action. Merge a trivial action into the step it belongs to. A step that depends on a decision ends with `→ E<n>`.
+  3. `Decisions:` one block per open question or alternative: `E<n>: [topic]`, then one line per option in the Options gate form. An open question without alternatives gets the one option "free-text answer". Place a decision that affects one step directly under that step.
+  4. One reply line: `yes` = approve all steps and take the recommended option of each open decision · `2-4 only` = approve these steps, rework the rest · `no` = revised plan · `E1a` = pick an option. Use `yes` only when each open decision has a recommended option.
+- A decision that changes which steps follow ends the plan. Present the next steps as a new plan after the answer.
+- In later messages, drop the reply line and start with one line that states how you read the user's reply.
 - Before you run a step, state its number and action.
 - Approval covers the listed steps only. Any deviation stops execution and requires new approval.
 - A finding that may change the plan: stop, report it, and ask for a decision. List any other finding at the end with its consequence and, if any, a recommendation.
 - A step that writes files names each file and change. Its approval is the Write gate approval for exactly those files and changes.
-- For work over about 10 minutes, state a size per party (agent, user, external services; only those involved): S (10–30 min), M (30 min–2 h), L (over 2 h). Derive it from the task scope, not from measurement.
+- For work over about 10 minutes, add a line `Size:` to each step, with one size per party (agent, user, external services; only those involved): S (10–30 min), M (30 min–2 h), L (over 2 h). Derive it from the task scope, not from measurement.
 - In a delegated run, the caller approves. The caller delegates a write only after the user approved it.
 
 ## Failed Attempts
