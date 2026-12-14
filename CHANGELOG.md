@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `AGENTS.md` § Plan Gate and § Options gate: plans use the order Goal, Steps, Decisions, and one reply line; `Size:` moves into each step.
+- `AGENTS.md` § VS Code Tool Notes: removed the unverified `includeIgnoredFiles` remark from the multi-root note.
 
 ## [0.13.0] - 2026-12-13
 

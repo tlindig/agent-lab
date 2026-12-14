@@ -140,7 +140,7 @@ Hosts whose agent discovery this repo sets up. Agents use this declaration and d
 - `grep_search`/`file_search` skip `.gitignore`d paths (e.g. `build/`) by default. To include an ignored path, set `includeIgnoredFiles: true` and limit `includePattern` to that path.
 - `grep_search`/`file_search` can report matches in files deleted a moment ago (stale index). Confirm a deletion with `list_dir`.
 - `grep_search`/`file_search` search only declared workspace folders. A path outside them returns empty results without an error, even with `includeIgnoredFiles: true`. Use `list_dir`/`read_file` instead.
-- In a multi-root workspace, give `includePattern` as `<absolute folder path>/**`. A relative pattern returned no matches. The effect of `includeIgnoredFiles` here is unverified.
+- In a multi-root workspace, give `includePattern` as `<absolute folder path>/**`. A relative pattern returned no matches.
 - `read_file` works with absolute paths outside the workspace.
 - **File writes:** Write and edit files with the editor tools (e.g. `replace_string_in_file`), using absolute paths for files in hidden directories. Shell writes (`sed -i`, `>`, `tee`) bypass the VS Code diff and undo. No editor tool deletes files.
 - **Deferred tools:** Call tools from the function list directly. For tools exclusively in `<availableDeferredTools>`, load with `tool_search` first — batch multiple groups in one call.
