@@ -136,7 +136,7 @@ Hosts whose agent discovery this repo sets up. Agents use this declaration and d
 
 - **Bash negation:** `if ! <cmd>` can fail with `!: command not found` in this tool's shell, even non-interactively — cause unconfirmed. Avoid the `!` token entirely: invert the condition and swap the `then`/`else` branches instead of negating. The same token breaks inline scripts: `!` inside double quotes (e.g. `node -e "…!x…"`) fails with `event not found` (history expansion). Run inline scripts through a quoted heredoc: `node - <<'EOF'`.
 - **Post-write verification:** After any approved write, deletion, or validation action, read the result in a separate call after the write completes, and confirm it matches what was intended (e.g. `read_file`). For structured markup (HTML/XML/JSON/code), also check the tag/bracket structure. For an aligned Markdown table, compare the line lengths of all rows with `awk '{print length($0)}'`. Correct a mismatch per the Write gate's self-correction exception.
-- `read_file`, `grep_search`, and `file_search` also work in hidden directories (e.g. `agents/`, `.github/`).
+- `read_file`, `grep_search`, and `file_search` also work in hidden directories (e.g. `.github/`).
 - `grep_search`/`file_search` skip `.gitignore`d paths (e.g. `build/`) by default. To include an ignored path, set `includeIgnoredFiles: true` and limit `includePattern` to that path.
 - `grep_search`/`file_search` can report matches in files deleted a moment ago (stale index). Confirm a deletion with `list_dir`.
 - `grep_search`/`file_search` search only declared workspace folders. A path outside them returns empty results without an error, even with `includeIgnoredFiles: true`. Use `list_dir`/`read_file` instead.
