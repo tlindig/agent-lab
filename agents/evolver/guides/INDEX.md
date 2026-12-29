@@ -2,6 +2,6 @@
 
 ## Guide Map
 
-| Topic                                           | Guide                 |
-| ----------------------------------------------- | --------------------- |
-| Host integration patterns (VS Code, OpenCode)   | `host-integration.md` |
+| Topic                                             | Guide                 |
+| ------------------------------------------------- | --------------------- |
+| Host integration patterns for agent discovery     | `host-integration.md` |

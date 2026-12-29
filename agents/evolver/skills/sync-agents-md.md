@@ -6,7 +6,7 @@ Compare `<target-project_root>/AGENTS.md` with `<project_root>/AGENTS.md` (the r
 
 ### Step 1 — Diff
 
-Compare the two files section by section (same heading). Skip `## Repository Structure`: it describes each project's own layout, and `validate.md` checks it. Check wording, not just structure — a paraphrase of the same rule is not a difference (see `optimize.md` Pass 3, paraphrase check).
+Compare the two files section by section (same heading). Skip `## Repository Structure`: it describes each project's own layout, and `<project_root>/agents/evolver/skills/validate.md` checks it. Check wording, not just structure — a paraphrase of the same rule is not a difference (see `<project_root>/agents/evolver/skills/optimize.md` Pass 3, paraphrase check).
 
 ### Step 2 — Check the registry
 

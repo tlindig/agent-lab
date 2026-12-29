@@ -2,15 +2,15 @@
 
 ## Procedure
 
-Run `validate.md` first — optimize assumes the Target Agent already passes validation; fix violations there, not here.
+Run `<project_root>/agents/evolver/skills/validate.md` first — optimize assumes the Target Agent already passes validation; fix violations there, not here.
 
-Read every file for this Target Agent (see `validate.md` Step 1's File Map) before Pass 1.
+Read every file for this Target Agent (see `<project_root>/agents/evolver/skills/validate.md` Step 1's File Map) before Pass 1.
 
 Run the passes below in order. For each pass: analyze, present each finding as a proposal (Write gate: why it makes sense, then the concrete before/after text), apply the KISS+DRY+STE check to it (see `<project_root>/agents/evolver.agent.md` § General Rules), wait for confirmation, apply confirmed changes, then proceed to the next pass so it sees the corrected state.
 
 ### Pass 1 — Structural Integrity (baseline)
 
-- **Missing references:** a file the Target Agent needs but that is not reliably loaded. `validate.md` checks the `INDEX.md` coverage.
+- **Missing references:** a file the Target Agent needs but that is not reliably loaded. `<project_root>/agents/evolver/skills/validate.md` checks the `INDEX.md` coverage.
 - **Dead content:** a file, section, or procedure step never reached under any load condition. Relocate it to where it becomes reachable. If no load condition fits, remove it.
 - **Circular references:** trace reference chains; resolve by establishing a clear dependency direction.
 - **Placeholder inconsistency:** `<target-slug>`, `<target-project_root>`, `<Target Agent Name>` vs. template fill-in placeholders (`<...>` scaffolding) — keep the two placeholder systems distinct.
@@ -29,7 +29,7 @@ Redundancy can point in different directions — resolve toward the authoritativ
 
 - Repeated within the Target Agent's own files (`.agent.md` vs. a skill/guide) → determine the authoritative source, others reference it.
 - Repeated rule across multiple agents → move it to `<target-project_root>/AGENTS.md`, **except** the "Session Start (mandatory)" block: it is intentionally repeated in every `.agent.md`, because passively loaded context is often not actively applied — the entry-point copy is what enforces it.
-- Repeated across multiple skills of the Target Agent → extract into a guide with `extend-agent.md`, referenced by each skill.
+- Repeated across multiple skills of the Target Agent → extract into a guide with `<project_root>/agents/evolver/skills/extend-agent.md`, referenced by each skill.
 - **Paraphrase duplication:** the same fact stated in different wording in two places is still a duplicate — check meaning, not just string match.
 - **Structural redundancy:** a summary that fully restates an always-co-loaded artifact has no standalone value — remove it, keep the actual source.
 - **Executor restating criteria:** when a skill executes checks defined elsewhere, verify each step is a pointer, not a restatement of that content.
@@ -46,4 +46,4 @@ Redundancy can point in different directions — resolve toward the authoritativ
 
 ### Pass 5 — Re-validation
 
-Skip this pass if Passes 1–4 applied no change. Otherwise re-run Pass 1's checks — confirm Passes 2–4 did not break a reference, orphan a file, or reintroduce a placeholder inconsistency — then run `validate.md` on the Target Agent.
+Skip this pass if Passes 1–4 applied no change. Otherwise re-run Pass 1's checks — confirm Passes 2–4 did not break a reference, orphan a file, or reintroduce a placeholder inconsistency — then run `<project_root>/agents/evolver/skills/validate.md` on the Target Agent.

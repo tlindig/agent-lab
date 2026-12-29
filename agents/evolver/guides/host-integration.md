@@ -2,21 +2,16 @@
 
 Integration patterns for agent discovery across development tools.
 
-## Host Declaration
-
-`<target-project_root>/AGENTS.md` § Host Support lists the hosts for this project. Create and check discovery links only for declared hosts. Do not search the system for host installations. If a host's directory exists but the host is not declared, ask the user before adding it.
-
 ## VS Code Copilot
 
 Symlink path: `<target-project_root>/.github/agents/` (directory with file-level symlinks)
 
-- Create one symlink per agent. A directory symlink to `agents/` would also expose templates and skills as agents.
+- Create one symlink per agent. A directory symlink to `<target-project_root>/agents/` would also expose templates and skills as agents.
   ```bash
   mkdir -p <target-project_root>/.github/agents
   ln -s ../../agents/<target-slug>.agent.md <target-project_root>/.github/agents/<target-slug>.agent.md
   ```
-- Symlink target: `../../agents/<target-slug>.agent.md` (relative from `.github/agents/`).
-- VS Code scans `.github/agents/*.agent.md` for discovery.
+- VS Code scans `<target-project_root>/.github/agents/*.agent.md` for discovery.
 
 ## Claude
 
@@ -26,12 +21,11 @@ Use the file-symlink pattern of OpenCode: `<target-project_root>/.claude/agents/
 
 Symlink path: `<target-project_root>/.opencode/agents/` (directory with file-level symlinks)
 
-- Create individual symlinks inside `.opencode/agents/`:
+- Create individual symlinks inside `<target-project_root>/.opencode/agents/`:
   ```bash
   mkdir -p <target-project_root>/.opencode/agents
   ln -s ../../agents/<target-slug>.agent.md <target-project_root>/.opencode/agents/<target-slug>.md
   ```
-- Symlink target: `../../agents/<target-slug>.agent.md` (relative from `.opencode/agents/`).
 - **Filename is conventional.** Any `*.md` file in the directory is discovered; the tested OpenCode (v2.5.1) does not compare the filename with the agent slug. Use `<target-slug>.md` to keep link and agent readable together.
 - OpenCode reads the agent ID from `frontmatter.name`, not from the filename.
 
@@ -50,41 +44,26 @@ argument-hint: "<prompt hint>"
 ```
 
 Required fields:
-- `permissions: []` — **only to enable V2 schema**. OpenCode treats a file with `tools` but without `permissions` as V1 schema and rejects the agent ("Expected an object"). The empty array activates V2 mode, making the agent compatible with OpenCode. The array itself is not used for permission filtering.
+- `permissions: []` — enables the V2 schema. Without it, OpenCode reads a file with `tools` as V1 and rejects the agent ("Expected an object"). The empty array filters no permissions.
 - `tools: [...]` — array of allowed tools
 - Optional: `agents: [...]` if the agent delegates to other named agents
 - `user-invocable: false` — marks an agent that only other agents delegate to. The agent still appears in the host's agent list.
 
 ## Tool-Neutral Naming
 
-Use neutral tool names that exist in both VS Code and OpenCode:
+Use neutral tool names that every supported host knows:
 - `read` (not `read_file`)
 - `search` (not `code_search`)
 - `edit` (not `replace_string_in_file`)
 
-Reference tool-specific sections (e.g. "VS Code Tool Notes") only in tool-specific files.
+Put host-specific tool names and quirks in a section of `<target-project_root>/AGENTS.md` that is named for the host. Other files may reference that section.
 
 ## Verification
 
-After creating symlinks:
+Each link resolves: `readlink -e <link>` prints the path of `<target-project_root>/agents/<target-slug>.agent.md`.
 
-```bash
-ls -la <target-project_root>/.github/agents/
-ls -la <target-project_root>/.claude/agents/
-ls -la <target-project_root>/.opencode/agents/
-```
-
-Each must show symlinks pointing to existing files. Use `readlink` to check the target:
-
-```bash
-readlink <target-project_root>/.opencode/agents/<target-slug>.md
-# Expected: ../../agents/<target-slug>.agent.md
-```
-
-OpenCode agent discovery (may take a few seconds to update after creating symlinks):
+OpenCode lists the agent ID (the update may take a few seconds):
 
 ```bash
 opencode debug agents | jq -r '.[] | .id'
 ```
-
-Expected: agent IDs from all `.agent.md` files appear, along with the built-in agents (`build`, `compaction`, `explore`, `general`, `plan`, `summary`, `title`).

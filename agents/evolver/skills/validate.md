@@ -8,7 +8,7 @@ Table `File | Load condition | Present`:
 
 - `<target-project_root>/AGENTS.md` — always
 - `<target-project_root>/agents/<target-slug>.agent.md` — always
-- `<target-project_root>/.github/agents/<target-slug>.agent.md` — always (symlink)
+- Host discovery links (symlinks) — per `<target-project_root>/AGENTS.md` § Host Support
 - `<target-project_root>/README-<target-slug>.md` — always
 - `<target-project_root>/LEARNINGS.md` — always
 - `<target-project_root>/agents/<target-slug>/skills/INDEX.md`, `skills/<skill>.md` — if present
@@ -19,19 +19,19 @@ Table `File | Load condition | Present`:
 
 ### Step 2 — Check Rules
 
-Each check is a pass/fail against an existing rule; severity marks how serious a failure is. Improvements to things that already pass → `optimize.md`.
+Each check is a pass/fail against an existing rule; severity marks how serious a failure is. Improvements to things that already pass → `<project_root>/agents/evolver/skills/optimize.md`.
 
 **Mechanical checks** — the result follows from the file contents alone. Determine each result by tool or count, then compare:
 
-- **Completeness** (Error): `<target-project_root>/agents/<target-slug>.agent.md`, `<target-project_root>/README-<target-slug>.md`, `<target-project_root>/AGENTS.md`, and `<target-project_root>/LEARNINGS.md` exist; the path `<target-project_root>/.github/agents/<target-slug>.agent.md` resolves to `<target-project_root>/agents/<target-slug>.agent.md` (`readlink -f`)
-- **Host links** (Warning): for every host listed in `<target-project_root>/AGENTS.md` § Host Support, the discovery links exist and resolve per `<project_root>/agents/evolver/guides/host-integration.md`; for a host that is not listed, no discovery links exist in `<target-project_root>`. If § Host Support is absent, check only hosts whose agent directories exist.
+- **Completeness** (Error): `<target-project_root>/agents/<target-slug>.agent.md`, `<target-project_root>/README-<target-slug>.md`, `<target-project_root>/AGENTS.md`, and `<target-project_root>/LEARNINGS.md` exist
+- **Host links** (Error): for every host listed in `<target-project_root>/AGENTS.md` § Host Support, the discovery links exist and resolve to `<target-project_root>/agents/<target-slug>.agent.md` (`readlink -f`), per `<project_root>/agents/evolver/guides/host-integration.md`; for a host that is not listed, no discovery links exist in `<target-project_root>`. If § Host Support is absent, check only hosts whose agent directories exist.
 - **V2 schema** (Warning, if § Host Support lists OpenCode): `<target-project_root>/agents/<target-slug>.agent.md` has `permissions: []` in its frontmatter, per `<project_root>/agents/evolver/guides/host-integration.md`
 - **Session Start** (Error, only if `<target-project_root>/AGENTS.md` defines a RERULE gate): the Target Agent's `.agent.md` contains a "Session Start (mandatory)" section. Its first step executes that RERULE gate. For a user-facing agent, the step blocks until the user confirms. For an agent with `user-invocable: false`, the step runs the gate silently as a scope change and does not wait. The wording is free.
 - **INDEX coverage** (Error, if the folder exists): every file in `<target-project_root>/agents/<target-slug>/skills/`, `guides/`, and `templates/`, and in `<target-project_root>/agents/shared/guides/` and `templates/`, is listed in that folder's `INDEX.md`, and every `INDEX.md` row names an existing file
 - **Shared use** (Warning, if `<target-project_root>/agents/shared/` exists): every file below it is referenced by two or more agents. Count the agents whose `<target-project_root>/agents/<slug>.agent.md` or files below `<target-project_root>/agents/<slug>/` contain the file name (`grep`). A reference in `<target-project_root>/AGENTS.md` satisfies this check.
 - **Shared placement** (Warning): every guide, template, or script that `<target-project_root>/AGENTS.md` names lies below `<target-project_root>/agents/shared/` (see `<project_root>/agents/evolver.agent.md` § When to Extract). Check each file below `<target-project_root>/agents/<slug>/guides/`, `templates/`, and `scripts/` except `INDEX.md` with `grep` for its file name.
 - **Skill index form** (Warning): every skill in `<target-project_root>/agents/<target-slug>/skills/INDEX.md` follows `<project_root>/agents/evolver.agent.md` § Skills. A skill file holds the Action only (see `<project_root>/agents/evolver.agent.md` § General Rules → Action/Trigger separation).
-- **Path resolution** (Error): every file path in backticks uses the literal `<target-project_root>/` or `<project_root>/` prefix where it points into a project root; flag a bare reference (e.g. a bare AGENTS.md) without its prefix (see `<project_root>/agents/evolver.agent.md` § General Rules → Full path references). Exempt: the "Session Start (mandatory)" block, `<target-project_root>/README-<target-slug>.md` (user-facing), a skill or template file name listed in a Skill Map or Template Map, and a generic file name that points to no specific file (identifiers, not paths)
+- **Path resolution** (Error): every file path in backticks uses the literal `<target-project_root>/` or `<project_root>/` prefix where it points into a project root; flag a bare reference (e.g. a bare AGENTS.md) without its prefix (see `<project_root>/agents/evolver.agent.md` § General Rules → Full path references). Exempt: the "Session Start (mandatory)" block; `<target-project_root>/README-<target-slug>.md` and its template (user-facing); `<target-project_root>/AGENTS.md` (copied between projects); a skill, guide, or template file name in a Skill Map, Guide Map, or Template Map; a path that continues a prefixed path in the same sentence; a generic file name that points to no specific file
 
 **Review checks** — the result needs the agent's judgment:
 
