@@ -9,13 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `AGENTS.md` § VS Code Tool Notes: removed the unverified `includeIgnoredFiles` remark from the multi-root note.
 - `.github/agents` and `.claude/agents` become directories of file symlinks (like `.opencode/agents`), so templates and skills no longer appear as agents in the VS Code agent picker. `host-integration.md`, `evolver.agent.md`, `rename-agent.md`, `validate.md`, and `README.md` follow.
 - Evolver `validate.md`: Host links is an Error and checks the link target; Completeness no longer requires the VS Code link; Path resolution lists more exemptions.
 - Evolver skills: `rename-agent.md` asks before it trashes old host links; `create-agent.md` proposes a full `AGENTS.md` copy by default.
 - `evolver.agent.md`: loads the guides index, reads `<project_root>/AGENTS.md` at session start, and prefixes file references.
 - `host-integration.md` is shorter; both READMEs refer to all supported hosts.
 - Evolver: changeable sets such as hosts are named by category or source; new rule in `evolver.agent.md`.
+- `AGENTS.md`: a local read in the shell needs no announcement (Action gate). A missed announcement of an action that needs no confirmation is no RERULE trigger.
+- `AGENTS.md`: tool rules name capabilities instead of VS Code tools; § VS Code Tool Notes is part of § Tool Use.
+- Evolver `validate.md`: the Tool names check requires tool rules to name capabilities instead of harness tools or parameters.
 
 ## [0.13.0] - 2026-12-13
 

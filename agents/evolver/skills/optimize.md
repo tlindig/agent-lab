@@ -19,7 +19,7 @@ Run the passes below in order. For each pass: analyze, present each finding as a
 
 - **Contradictions:** conflicting instructions between files; converge on one referenced location and apply the fix there.
 - **Outdated content:** formulations no longer accurate.
-- **Robustness gaps:** a known tool quirk (see `<target-project_root>/AGENTS.md` § VS Code Tool Notes) or write-operation failure mode without a verification step.
+- **Robustness gaps:** a known tool quirk (see `<target-project_root>/AGENTS.md` § Tool Use) or write-operation failure mode without a verification step.
 - **Branch order:** a list of conditions where several can match at once. Put the most specific branch first and state that the first match decides.
 - **Branch completeness:** a list of conditions that claims to cover every case (e.g. "take the first branch that matches"). End it with a catch-all branch that says what to do when no other branch matches, e.g. "otherwise ask the user". A list of named triggers needs none.
 
