@@ -38,23 +38,30 @@ Every `.agent.md` file must have this frontmatter structure:
 name: <display-name or slug>
 description: "<one-line description>"
 permissions: []
-tools: [read, edit, search, execute, ...]
+tools: [Read, Grep, Glob, ...]
 argument-hint: "<prompt hint>"
 ---
 ```
 
 Required fields:
-- `permissions: []` — enables the V2 schema. Without it, OpenCode reads a file with `tools` as V1 and rejects the agent ("Expected an object"). The empty array filters no permissions.
-- `tools: [...]` — array of allowed tools
+- `permissions` — a list of rules that enables the V2 schema. Without it, OpenCode reads a file with `tools` as V1 and rejects the agent ("Expected an object"). An empty list adds no rules.
+- `tools: [...]` — allowed tools, see § Frontmatter Tool Names. OpenCode restricts tools through `permissions`.
 - Optional: `agents: [...]` if the agent delegates to other named agents
-- `user-invocable: false` — marks an agent that only other agents delegate to. The agent still appears in the host's agent list.
+- `user-invocable: false` — marks an agent that only other agents delegate to. The agent still appears in the host's agent list. For OpenCode, add `mode: subagent`. In `permissions`, deny all, then allow the needed actions.
 
-## Tool-Neutral Naming
+## Frontmatter Tool Names
 
-Use neutral tool names that every supported host knows:
-- `read` (not `read_file`)
-- `search` (not `code_search`)
-- `edit` (not `replace_string_in_file`)
+List Claude tool names in `tools`. Copilot accepts them as aliases.
+
+| Capability   | `tools` entries         |
+| ------------ | ----------------------- |
+| Read files   | `Read`                  |
+| Search       | `Grep`, `Glob`          |
+| Edit files   | `Edit`, `Write`         |
+| Run commands | `Bash`                  |
+| Web          | `WebFetch`, `WebSearch` |
+| Task list    | `TodoWrite`             |
+| Delegate     | `Agent`                 |
 
 Put host-specific tool names and quirks in a section of `<target-project_root>/AGENTS.md` that is named for the host. Other files may reference that section.
 

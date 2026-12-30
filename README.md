@@ -103,7 +103,7 @@ This also saves context: day-to-day work with a Target Agent does not load the E
 
 ## Maintaining This Repository
 
-Use the **Evolver Agent** ([README-evolver.md](README-evolver.md)) to create new agents, validate or optimize existing ones, and apply open entries from `LEARNINGS.md`.
+Use the **Evolver Agent** ([README-evolver.md](README-evolver.md)) to create new agents, validate or optimize existing ones, and apply open entries from `LEARNINGS.md`. It delegates reviews of rule text to the read-only [Reviewer Agent](README-reviewer.md).
 
 ## Disclaimer
 

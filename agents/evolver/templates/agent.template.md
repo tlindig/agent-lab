@@ -2,7 +2,7 @@
 name: <Target Agent Name>
 description: "<One line: what this agent is for. Use for: <trigger phrases>.>"
 permissions: []  # Activates V2 schema for OpenCode compatibility (see <project_root>/agents/evolver/guides/host-integration.md)
-tools: [read, edit, search, execute]
+tools: [Read, Grep, Glob, Edit, Write, Bash]
 argument-hint: "<Short prompt hint, e.g. 'What should change in X?'>"
 ---
 

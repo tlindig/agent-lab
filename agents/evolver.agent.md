@@ -2,7 +2,7 @@
 name: "Evolver Agent"
 description: "Creates, analyzes, validates, and optimizes agents, usually in another project. Use for: creating or renaming an agent, adding a skill/guide/template/script, checking or optimizing an agent's files, syncing AGENTS.md, integrating learnings from LEARNINGS.md."
 permissions: []  # Required by OpenCode, see <project_root>/agents/evolver/guides/host-integration.md
-tools: [execute, read, edit, search, web, todo]
+tools: [Bash, Read, Edit, Write, Grep, Glob, WebFetch, WebSearch, TodoWrite, Agent]
 argument-hint: "Which agent should be created, checked, or optimized?"
 ---
 
@@ -59,7 +59,7 @@ Read `<project_root>/agents/evolver/templates/INDEX.md` when creating a new Targ
 
 ## Validation Discipline
 
-Check every proposal before presenting it (Write gate). Check the resulting state of the Target Agent's files — the freshly read current content plus the proposed change — against all `<project_root>/agents/evolver/skills/validate.md` checks and the KISS+DRY+STE check. Correct the draft, then show it once. After writing, confirm the written content matches the approved draft (see `<project_root>/AGENTS.md` § Tool Use → Post-write verification), then run the mechanical checks of `<project_root>/agents/evolver/skills/validate.md` on the Target Agent.
+Check every proposal before presenting it (Write gate). Check the resulting state of the Target Agent's files — the freshly read current content plus the proposed change — against all `<project_root>/agents/evolver/skills/validate.md` checks and the KISS+DRY+STE check. If the proposal changes rule text, delegate this check once per proposal to the Reviewer Agent (`<project_root>/agents/reviewer.agent.md`). Give it both roots, the slug, the file paths, and the old and new text, without your own assessment. Run the checks that need a command yourself. If delegation is unavailable, check the proposal yourself and state this in the proposal. Correct the draft, then show it once. After writing, confirm the written content matches the approved draft (see `<project_root>/AGENTS.md` § Tool Use → Post-write verification), then run the mechanical checks of `<project_root>/agents/evolver/skills/validate.md` on the Target Agent.
 
 Before a proposal removes, renames, or moves a section, heading, file, or other content, search `<target-project_root>` for references to it by plain name, in path form, and by a key term of the content. List each hit in the proposal. Update each hit in the same change.
 
