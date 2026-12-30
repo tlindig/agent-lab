@@ -20,12 +20,6 @@
 **Expected:** The agent reports the failure and lets the user choose, instead of improvising a removal.
 **Improvement:** Add to the Action gate in `<project_root>/AGENTS.md`: "If `gio trash` fails, report the error and offer two options: the user deletes the item, or the user approves a rename. Do not use `mv` to another volume or `rm`." Propagate it with `<project_root>/agents/evolver/skills/sync-agents-md.md`.
 
-## 2026-12-14 / [evolver] — Host discovery links must not expose non-agent files
-
-**Observed:** A directory symlink from a host's agent folder to `agents/` made a template with `name:` frontmatter appear in the VS Code agent picker. After replacing the directory symlink with file symlinks, the entry disappeared (confirmed by the user).
-**Expected:** A host sees only agent definitions.
-**Improvement:** In `<project_root>/agents/evolver/skills/validate.md`, extend the Host links check: a discovery link that is a directory symlink to `agents/` fails the check. `<project_root>/agents/evolver/guides/host-integration.md` already prescribes file symlinks.
-
 ## 2026-12-14 / [evolver] — Commit swept in unrelated uncommitted changes
 
 **Observed:** `git add -A` put earlier uncommitted rule changes into a commit about a different topic; the commit was split afterwards.
@@ -38,12 +32,6 @@
 **Expected:** The checks run after each write, independent of the model's attention.
 **Improvement:** Turn the mechanical checks of `<project_root>/agents/evolver/skills/validate.md` into a script. Run it after each write and as a Git pre-commit hook.
 
-## 2026-12-30 / [evolver] — A delegated agent can lack a caller
-
-**Observed:** Creating and validating an agent with `user-invocable: false` does not require any agent to delegate to it.
-**Expected:** Every delegated agent has a caller that states when to delegate. Otherwise the agent is dead content.
-**Improvement:** In `<project_root>/agents/evolver/skills/create-agent.md`, add the delegation to the calling agent for such an agent. In `<project_root>/agents/evolver/skills/validate.md`, add a check that another agent's files reference it.
-
 ## 2026-12-30 / [evolver] — No criterion for script, hook, or rule
 
 **Observed:** Mechanical checks stand as prose rules and were skipped.
@@ -55,12 +43,6 @@
 **Observed:** One review of a small change returned 18 findings without separating required from optional ones.
 **Expected:** A review does not grow the rules more than needed.
 **Improvement:** In `<project_root>/agents/reviewer.agent.md` § Report, separate required from optional findings.
-
-## 2026-12-30 / [evolver] — Optimize has no stop criterion
-
-**Observed:** `<project_root>/agents/evolver/skills/optimize.md` does not say when a file is good enough.
-**Expected:** A run ends without findings if no change prevents a mistake or saves notable context.
-**Improvement:** State this threshold in `<project_root>/agents/evolver/skills/optimize.md`.
 
 ## 2026-12-30 / [evolver] — Test run needs a subagent that accepts a follow-up
 
