@@ -61,3 +61,9 @@
 **Observed:** `<project_root>/agents/evolver/skills/optimize.md` does not say when a file is good enough.
 **Expected:** A run ends without findings if no change prevents a mistake or saves notable context.
 **Improvement:** State this threshold in `<project_root>/agents/evolver/skills/optimize.md`.
+
+## 2026-12-30 / [evolver] — Test run needs a subagent that accepts a follow-up
+
+**Observed:** A test subagent stopped at its session start. It ran in a mode that accepts no follow-up message, so the run had to be repeated.
+**Expected:** The approval of the session start reaches the test subagent on the first run.
+**Improvement:** In `<project_root>/agents/evolver/skills/apply-learnings.md` § Test run, require a subagent that accepts a follow-up message.
