@@ -52,6 +52,8 @@ An agent built and maintained with this framework does exactly what it is suppos
 │       ├── guides/                   # reference material, on demand
 │       ├── templates/                # fill-in scaffolding, no rule logic
 │       └── scripts/                  # deterministic checks, on demand
+├── tests/
+│   └── <slug>.md                     # behavior test cases and results
 ├── .github/agents/
 │   └── <slug>.agent.md               # file symlinks to ../../agents/<slug>.agent.md for VS Code Copilot discovery
 ├── .claude/agents/

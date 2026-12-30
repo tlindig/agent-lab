@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Reviewer Agent: read-only subagent. The Evolver delegates the check of rule text proposals to it.
 - Evolver `validate.md` and `host-integration.md`: `permissions` may hold rules.
+- Behavior tests in `tests/<slug>.md`. Evolver `apply-learnings.md` tests a behavior fix before and after the change.
 
 ### Changed
 

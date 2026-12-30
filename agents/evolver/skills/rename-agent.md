@@ -7,7 +7,7 @@
 1. Ask for `<new-slug>` and `<New Agent Name>`; confirm `<target-project_root>`.
 2. Find every occurrence of the old slug and display name: `grep -rniI --exclude-dir=.git -e "<target-slug>" -e "<Target Agent Name>" <target-project_root>`. Review each hit — a word that is also an ordinary word needs a judgment.
 3. Present the change set (Write gate):
-   - Move `<target-project_root>/agents/<target-slug>.agent.md`, `<target-project_root>/agents/<target-slug>/`, and `<target-project_root>/README-<target-slug>.md` to the new slug.
+   - Move `<target-project_root>/agents/<target-slug>.agent.md`, `<target-project_root>/agents/<target-slug>/`, `<target-project_root>/tests/<target-slug>.md`, and `<target-project_root>/README-<target-slug>.md` to the new slug.
    - Recreate each existing host symlink for the new slug, per `<project_root>/agents/evolver/guides/host-integration.md`.
    - Set `name` in the frontmatter and the `#` heading of the agent file, the `#` heading of the README, and the `<Target Agent Name>` in the `INDEX.md` headings to `<New Agent Name>`.
    - In every other step 2 hit that refers to the Target Agent, replace the old slug with `<new-slug>` and the old display name with `<New Agent Name>`. Changelog history stays unchanged. List each unchanged hit with the reason.
