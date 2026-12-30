@@ -8,6 +8,8 @@ Read every file for this Target Agent (see `<project_root>/agents/evolver/skills
 
 Run the passes below in order. For each pass: analyze, present each finding as a proposal (Write gate: why it makes sense, then the concrete before/after text), apply the KISS+DRY+STE check to it (see `<project_root>/agents/evolver.agent.md` § General Rules), wait for confirmation, apply confirmed changes, then proceed to the next pass so it sees the corrected state.
 
+Report a finding only if its change prevents a mistake or saves notable context. A pass without such a finding ends without a proposal.
+
 ### Pass 1 — Structural Integrity (baseline)
 
 - **Missing references:** a file the Target Agent needs but that is not reliably loaded. `<project_root>/agents/evolver/skills/validate.md` checks the `INDEX.md` coverage.

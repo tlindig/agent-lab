@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `AGENTS.md`: a local read in the shell needs no announcement (Action gate). A missed announcement of an action that needs no confirmation is no RERULE trigger.
 - `AGENTS.md`: tool rules name capabilities instead of VS Code tools; § VS Code Tool Notes is part of § Tool Use.
 - Evolver `validate.md`: the Tool names check requires tool rules to name capabilities instead of harness tools or parameters.
+- An agent with `user-invocable: false` has no own README; the README of its user-invocable caller explains it. Evolver `validate.md` checks this and that a caller states when to delegate; `create-agent.md`, `rename-agent.md`, `evolver.agent.md`, and both READMEs follow.
+- Evolver `optimize.md` reports a finding only if the change prevents a mistake or saves notable context.
+- Evolver `validate.md`: Host links requires each host's agent directory to be a real directory.
 
 ## [0.13.0] - 2026-12-13
 

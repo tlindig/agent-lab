@@ -17,7 +17,7 @@ Execute the RERULE gate from `<project_root>/AGENTS.md` — blocking — before 
 - `<target-project_root>/AGENTS.md` — the Target Agent's project-wide rules
 - `<target-project_root>/agents/*.agent.md` — create and maintain agent definitions
 - Host discovery links — file symlinks to `<target-project_root>/agents/*.agent.md`, per `<project_root>/agents/evolver/guides/host-integration.md`. Edit the canonical files in `<target-project_root>/agents/`; edit symlinks only when adding or renaming agents.
-- `<target-project_root>/README-<target-slug>.md` — the Target Agent's user-facing description
+- `<target-project_root>/README-<target-slug>.md` — the user-facing description of a user-invocable Target Agent
 - `<target-project_root>/LEARNINGS.md` — the Target Agent's project learnings
 - `<target-project_root>/tests/<target-slug>.md` — the Target Agent's behavior test cases
 - Expanding skills/guides/templates/scripts per agent, or in `<target-project_root>/agents/shared/` for several agents, once needed (see below)

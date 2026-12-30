@@ -13,7 +13,7 @@ The agents it builds are tool-agnostic by design, use few tokens, ask instead of
 3. Add this repository as a second workspace folder (**File → Add Folder to Workspace…**). Your project then has this repo's `AGENTS.md` and the Evolver Agent next to its own files (see [Where Created Agents Live](#where-created-agents-live)).
 4. In Copilot Chat, open the agent picker and select **Evolver Agent**.
 5. Ask it to create a new agent for your target project, e.g. _"Add a new agent for reviewing pull requests in `<target-project_root>`"_.
-6. The Evolver Agent asks clarifying questions, then proposes new files in your target project for approval before writing anything: `agents/<slug>.agent.md`, host-discovery symlinks for each supported host, and `README-<slug>.md`, plus an entry in the project's `README.md` if it lists agents.
+6. The Evolver Agent asks clarifying questions, then proposes new files in your target project for approval before writing anything: `agents/<slug>.agent.md`, host-discovery symlinks for each supported host, and `README-<slug>.md` (for a user-invocable agent), plus an entry in the project's `README.md` if it lists agents.
 
 See [README-evolver.md](README-evolver.md) for the full usage guide.
 
@@ -43,7 +43,7 @@ An agent built and maintained with this framework does exactly what it is suppos
 <project_root>/
 ├── AGENTS.md                         # baseline rules, always loaded
 ├── LEARNINGS.md                      # open findings, applied in a separate step
-├── README-<slug>.md                  # user-facing description of one agent
+├── README-<slug>.md                  # user-facing description of one user-invocable agent
 ├── agents/
 │   ├── shared/                       # resources used by two or more agents: guides/, templates/, scripts/
 │   ├── <slug>.agent.md               # canonical agent definition, tool-agnostic source of truth
@@ -105,7 +105,7 @@ This also saves context: day-to-day work with a Target Agent does not load the E
 
 ## Maintaining This Repository
 
-Use the **Evolver Agent** ([README-evolver.md](README-evolver.md)) to create new agents, validate or optimize existing ones, and apply open entries from `LEARNINGS.md`. It delegates reviews of rule text to the read-only [Reviewer Agent](README-reviewer.md).
+Use the **Evolver Agent** ([README-evolver.md](README-evolver.md)) to create new agents, validate or optimize existing ones, and apply open entries from `LEARNINGS.md`. It delegates reviews of rule text to the read-only [Reviewer Agent](README-evolver.md#reviewer-agent).
 
 ## Disclaimer
 
