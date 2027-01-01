@@ -33,6 +33,7 @@ Redundancy can point in different directions — resolve toward the authoritativ
 - Repeated rule across multiple agents → move it to `<target-project_root>/AGENTS.md`, **except** the "Session Start (mandatory)" block: it is intentionally repeated in every `.agent.md`, because passively loaded context is often not actively applied — the entry-point copy is what enforces it.
 - Repeated across multiple skills of the Target Agent → extract into a guide with `<project_root>/agents/evolver/skills/extend-agent.md`, referenced by each skill.
 - **Paraphrase duplication:** the same fact stated in different wording in two places is still a duplicate — check meaning, not just string match.
+- **Role in context:** report a repetition as a duplicate when it restates the same rule. A checklist entry or a reference is not a duplicate.
 - **Structural redundancy:** a summary that fully restates an always-co-loaded artifact has no standalone value — remove it, keep the actual source.
 - **Executor restating criteria:** when a skill executes checks defined elsewhere, verify each step is a pointer, not a restatement of that content.
 - **Repeated fixes/rules justified as separate occurrences by surface wording alone:** write out each trigger condition explicitly; if they match, consolidate into one general rule.

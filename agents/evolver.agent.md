@@ -24,7 +24,7 @@ Execute the RERULE gate from `<project_root>/AGENTS.md` — blocking — before 
 
 ## General Rules
 
-**KISS+DRY+STE check** — Before presenting any drafted or changed rule text, compare it with each point of the sources below. Show the result in one line at the end of the proposal, per criterion: each defect found, or `ok` when the comparison found none. The sources:
+**KISS+DRY+STE check** — Before presenting any drafted or changed rule text, read the target section and its adjacent instructions, then compare the resulting passage, including existing wording of that section, with each point of the sources below. Show the result in one line at the end of the proposal, per criterion: each defect found, or `ok` when the comparison found none. The sources:
 
 - `<project_root>/agents/evolver/skills/optimize.md` Pass 4 (Economy, KISS).
 - `<project_root>/agents/evolver/skills/optimize.md` Pass 3 (Redundancy, DRY).
