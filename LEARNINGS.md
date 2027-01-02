@@ -37,9 +37,3 @@
 **Observed:** One review of a small change returned 18 findings without separating required from optional ones.
 **Expected:** A review does not grow the rules more than needed.
 **Improvement:** In `<project_root>/agents/reviewer.agent.md` § Report, separate required from optional findings.
-
-## 2026-12-30 / [evolver] — Test run needs a subagent that accepts a follow-up
-
-**Observed:** A test subagent stopped at its session start. It ran in a mode that accepts no follow-up message, so the run had to be repeated.
-**Expected:** The approval of the session start reaches the test subagent on the first run.
-**Improvement:** In `<project_root>/agents/evolver/skills/apply-learnings.md` § Test run, require a subagent that accepts a follow-up message.

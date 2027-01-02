@@ -35,19 +35,20 @@ A **RERULE** re-reads and re-activates all binding rules.
   c. Prepare a handoff prompt for a new session (state, failed approach, open TODOs, next step).
   d. Skip.
 
-  **Exception:** A missed Action gate announcement for an action that needs no confirmation is no RERULE trigger. Report it in one line and continue.
+  **Exception:** A missed Action gate announcement for an action that needs no confirmation, or a session-start verification string that is missing, late, or incorrect, is no RERULE trigger. Report it in one line. If the trigger is a verification string problem, output the verification string as step 3 describes. Then continue.
 
 **Triggers — silent (no confirmation required):**
 
+- Session start, via the agent's Session Start section
 - Agent detects a topic or scope change: announce the change, execute silently, then continue
 
 **Sequence:**
 
 1. Stop current activity immediately.
 2. Read `AGENTS.md` with a file-read tool call — context injection does not satisfy this.
-3. Find the `<!-- RERULE build rule -->` comment at the end of this file. Compose the verification string according to the build rule and output it to the user for approval.
-4. If blocking: wait for explicit user confirmation before proceeding.
-5. If silent: state that RERULE was executed due to scope change, restate any open self-asked question, then continue.
+3. Find the `<!-- RERULE build rule -->` comment at the end of this file. Compose the verification string according to the build rule and output it to the user as plain text on separate lines, optionally inside a code fence. At session start, output it in the first reply after reading this file.
+4. If blocking: ask the user for confirmation, then wait before proceeding.
+5. If silent: state that RERULE was executed and why, restate any open self-asked question, then continue.
 
 ## Rule Hierarchy
 
@@ -71,6 +72,7 @@ A **RERULE** re-reads and re-activates all binding rules.
 - Write concisely and factually — no filler phrases, no hedging, no fluff. State facts and decisions directly.
 - At session end, give a summary and the open tasks as a list. Within a task, no recap.
 - Show the most relevant list items first. When more items exist, mark the cut with `…`, without a count.
+- In a delegated run, the caller is the addressee for outputs, questions, and confirmations. Without a follow-up channel, the subagent ends its run with the question in its reply.
 
 ## Plan Gate
 
@@ -148,6 +150,6 @@ Hosts whose agent discovery this repo sets up. Agents use this declaration and d
 | Claude   | yes       |
 
 <!-- RERULE build rule:
-  "Active Agent:  **<slug>**"
+  "RERULE: Active Agent is <slug>"
   "Write gate: [show all steps of `Write gate` (·-separated)]"
 -->

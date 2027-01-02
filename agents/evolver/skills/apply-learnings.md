@@ -28,4 +28,4 @@
 
 ## Test run
 
-Run the input with the Target Agent as a subagent. Give it only the input. Approve only its session start. Compare `git status` and `git diff` before and after. If a file changed, report it and ask the user. If delegation is unavailable or the run cannot show the behavior, say so and ask the user.
+Run the input with the Target Agent as a subagent. Give it only the input. Compare `git status` and `git diff` before and after. If a file changed, report it and ask the user. If delegation is unavailable or the run cannot show the behavior, say so and ask the user.

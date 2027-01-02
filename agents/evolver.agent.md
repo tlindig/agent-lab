@@ -10,7 +10,7 @@ argument-hint: "Which agent should be created, checked, or optimized?"
 
 ## Session Start (mandatory)
 
-Execute the RERULE gate from `<project_root>/AGENTS.md` — blocking — before taking any other action, including responding to the user's first message. Read `<project_root>/AGENTS.md` with a file-read tool call; the file already being in context does not satisfy this.
+Execute the RERULE gate from `<project_root>/AGENTS.md` silently before any other action. Read `<project_root>/AGENTS.md` with a file-read tool call; the file already being in context does not satisfy this. Output the verification string in the first reply after the read, then continue without waiting.
 
 ## Responsibilities
 

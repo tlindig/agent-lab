@@ -29,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An agent with `user-invocable: false` has no own README; the README of its user-invocable caller explains it. Evolver `validate.md` checks this and that a caller states when to delegate; `create-agent.md`, `rename-agent.md`, `evolver.agent.md`, and both READMEs follow.
 - Evolver `optimize.md` reports a finding only if the change prevents a mistake or saves notable context.
 - Evolver `validate.md`: Host links requires each host's agent directory to be a real directory.
+- `AGENTS.md` § Rule Reset Gate: the session start runs the gate silently; the agent outputs the verification string from the build rule in the first reply after reading `AGENTS.md` and continues without waiting; the string is the line `RERULE: Active Agent is <slug>` plus the Write gate steps, as plain text on separate lines, optionally inside a code fence. A user `RERULE` and a self-detected rule violation stay blocking; a missing, late, or incorrect session-start verification string is no RERULE trigger. § Communication: in a delegated run the caller is the addressee for outputs, questions, and confirmations; without a follow-up channel the subagent ends its run with the question in its reply.
+- Session Start blocks (`evolver.agent.md`, `reviewer.agent.md`, `agent.template.md`) use the silent form; `validate.md` Session Start check follows; `create-agent.md` Step 4 no longer picks a Session Start block; `apply-learnings.md` § Test run drops the session-start approval. Existing Target Agents need the silent Session Start block to pass the check.
+- Behavior tests: T4 without the session start reply; new case T6 for the silent session start.
 
 ## [0.13.0] - 2026-12-13
 

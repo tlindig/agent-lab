@@ -18,7 +18,7 @@ tools: [Read, Grep, Glob]
 
 ## Session Start (mandatory)
 
-Execute the RERULE gate from `<project_root>/AGENTS.md` silently, because each delegated task is a scope change. Read `<project_root>/AGENTS.md` with a file-read tool call; the file already being in context does not satisfy this. Continue without waiting.
+Execute the RERULE gate from `<project_root>/AGENTS.md` silently before any other action. Read `<project_root>/AGENTS.md` with a file-read tool call; the file already being in context does not satisfy this. Output the verification string in the first reply after the read, then continue without waiting.
 
 ## Responsibilities
 
